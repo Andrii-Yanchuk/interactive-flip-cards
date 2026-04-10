@@ -1,7 +1,7 @@
 export type Card = {
   id: string;
   title: string;
-  image: string;
+  imageUrl: string;
   description: string;
   stats: {
     power: number;
@@ -10,5 +10,5 @@ export type Card = {
     rarity: "common" | "rare" | "epic" | "legendary";
   };
   category: "fire" | "water" | "earth" | "air";
-  isFavorite: boolean;
+  isFavorite?: boolean;
 };

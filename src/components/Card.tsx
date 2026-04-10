@@ -40,7 +40,13 @@ const rarityClasses = {
   legendary: "bg-yellow-500",
 };
 
-export function CardItem({ card }: { card: Card }) {
+export function CardItem({
+  card,
+  onDelete,
+}: {
+  card: Card;
+  onDelete: (id: string) => void;
+}) {
   const category = categoryConfig[card.category];
   const CategoryIcon = category.icon;
   return (
@@ -50,7 +56,7 @@ export function CardItem({ card }: { card: Card }) {
         <div className="absolute w-full h-full backface-hidden rounded-2xl bg-[#1F2937]">
           <Star className="text-yellow-500 absolute right-2 top-2" size={34} />
 
-          <img src={card.image} alt={card.title} />
+          <img src={card.imageUrl} alt={card.title} />
 
           <div
             className={classNames(
@@ -91,7 +97,10 @@ export function CardItem({ card }: { card: Card }) {
             speed={card.stats.speed}
           />
 
-          <button className="w-full py-2 rounded-lg bg-red-500 text-white font-bold hover:bg-red-600 cursor-pointer transition-colors flex items-center justify-center gap-2 mt-auto">
+          <button
+            onClick={() => onDelete(card.id)}
+            className="w-full py-2 rounded-lg bg-red-500 text-white font-bold hover:bg-red-600 cursor-pointer transition-colors flex items-center justify-center gap-2 mt-auto"
+          >
             <Trash2 size={20} />
             Delete Card
           </button>
