@@ -43,9 +43,11 @@ const rarityClasses = {
 export function CardItem({
   card,
   onDelete,
+  onToggleFavorite,
 }: {
   card: Card;
   onDelete: (id: string) => void;
+  onToggleFavorite: (id: string) => void;
 }) {
   const category = categoryConfig[card.category];
   const CategoryIcon = category.icon;
@@ -54,7 +56,12 @@ export function CardItem({
       <div className="relative w-full h-full transition-transform duration-500 transform-style preserve-3d group-hover:rotate-y-180">
         {/* FRONT */}
         <div className="absolute w-full h-full backface-hidden rounded-2xl bg-[#1F2937]">
-          <Star className="text-yellow-500 absolute right-2 top-2" size={34} />
+          <Star
+            size={34}
+            className={classNames("text-yellow-500 absolute right-2 top-2", {
+              "fill-yellow-500": card.isFavorite,
+            })}
+          />
 
           <img src={card.imageUrl} alt={card.title} />
 
@@ -76,7 +83,14 @@ export function CardItem({
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-bold text-xl ">{card.title}</h3>
             <div className="flex items-center gap-2">
-              <Star size={34} className="text-yellow-500 cursor-pointer" />
+              <button onClick={() => onToggleFavorite(card.id)}>
+                <Star
+                  size={34}
+                  className={classNames("text-yellow-500 cursor-pointer", {
+                    "fill-yellow-500": card.isFavorite,
+                  })}
+                />
+              </button>
               <div
                 className={classNames(
                   "w-fit rounded-3xl py-2 px-3 font-bold text-sm text-white",
