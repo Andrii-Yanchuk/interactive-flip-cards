@@ -9,6 +9,9 @@ import {
   Trash2,
 } from "lucide-react";
 import { StatBar } from "./StatBar";
+import cardSfx from "../assets/sound/card.wav";
+import wehSfx from "../assets/sound/weh.wav";
+import useSound from "use-sound";
 
 const categoryConfig = {
   fire: {
@@ -49,10 +52,17 @@ export function CardItem({
   onDelete: (id: string) => void;
   onToggleFavorite: (id: string) => void;
 }) {
+  const [playCard] = useSound(cardSfx);
+  const [playWeh] = useSound(wehSfx);
+
   const category = categoryConfig[card.category];
   const CategoryIcon = category.icon;
   return (
-    <div className="group w-120 h-100 perspective">
+    <div
+      className="group w-120 h-100 perspective"
+      onMouseEnter={() => playCard()}
+      onMouseLeave={() => playWeh()}
+    >
       <div className="relative w-full h-full transition-transform duration-500 transform-style preserve-3d group-hover:rotate-y-180">
         {/* FRONT */}
         <div className="absolute w-full h-full backface-hidden rounded-2xl bg-[#1F2937]">
