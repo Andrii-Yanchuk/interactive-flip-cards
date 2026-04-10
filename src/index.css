@@ -27,6 +27,11 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
+  --fire: #f94144;
+  --water: #008fd5;
+  --earth: #48823b;
+  --air: #53c1c7;
+
   @media (max-width: 1024px) {
     font-size: 16px;
   }
@@ -90,7 +95,4 @@ h2 {
   @media (max-width: 1024px) {
     font-size: 20px;
   }
-}
-p {
-  margin: 0;
 }
