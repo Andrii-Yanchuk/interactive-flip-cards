@@ -48,7 +48,7 @@ export function CardItem({ card }: { card: Card }) {
       <div className="relative w-full h-full transition-transform duration-500 transform-style preserve-3d group-hover:rotate-y-180">
         {/* FRONT */}
         <div className="absolute w-full h-full backface-hidden rounded-2xl bg-[#1F2937]">
-          <Star className="text-white absolute right-2 top-2" size={34} />
+          <Star className="text-yellow-500 absolute right-2 top-2" size={34} />
 
           <img src={card.image} alt={card.title} />
 
@@ -70,7 +70,7 @@ export function CardItem({ card }: { card: Card }) {
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-bold text-xl ">{card.title}</h3>
             <div className="flex items-center gap-2">
-              <Star size={24} className="text-yellow-500 cursor-pointer" />
+              <Star size={34} className="text-yellow-500 cursor-pointer" />
               <div
                 className={classNames(
                   "w-fit rounded-3xl py-2 px-3 font-bold text-sm text-white",

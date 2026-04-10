@@ -19,7 +19,7 @@ export function StatBar({ power, defense, speed }: StatBarProps) {
           </div>
           <div className="w-full bg-gray-600 rounded-full h-2.5 overflow-hidden">
             <div
-              className="bg-[var(--fire)] h-2.5 rounded-full transition-all duration-500"
+              className="bg-(--fire) h-2.5 rounded-full transition-all duration-500"
               style={{ width: `${power}%` }}
             />
           </div>
@@ -41,7 +41,7 @@ export function StatBar({ power, defense, speed }: StatBarProps) {
           {/* PROGRESS BAR */}
           <div className="w-full bg-gray-600 rounded-full h-2.5 overflow-hidden">
             <div
-              className="bg-[var(--earth)] h-2.5 rounded-full transition-all duration-500"
+              className="bg-(--earth) h-2.5 rounded-full transition-all duration-500"
               style={{ width: `${defense}%` }}
             />
           </div>
@@ -59,7 +59,7 @@ export function StatBar({ power, defense, speed }: StatBarProps) {
 
           <div className="w-full bg-gray-600 rounded-full h-2.5 overflow-hidden">
             <div
-              className="bg-[var(--air)] h-2.5 rounded-full transition-all duration-500"
+              className="bg-(--air) h-2.5 rounded-full transition-all duration-500"
               style={{ width: `${speed}%` }}
             />
           </div>
