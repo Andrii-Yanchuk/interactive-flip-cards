@@ -1,15 +1,10 @@
 import { Card } from "../types/CardType";
-import DragonIMG from "../assets/dragon.png";
-import WaterIMG from "../assets/water.png";
-import EarthIMG from "../assets/mountain.png";
-import PhoenixIMG from "../assets/phoenix.png";
-import AirVortexIMG from "../assets/air-vortex.png";
 
 export const cards: Card[] = [
   {
     id: "1",
     title: "Fire Dragon",
-    image: DragonIMG,
+    image: "/assets/dragon.png",
     description: "Ancient dragon wielding unstoppable volcanic fire.",
     stats: {
       power: 95,
@@ -23,7 +18,7 @@ export const cards: Card[] = [
   {
     id: "2",
     title: "Water Guardian",
-    image: WaterIMG,
+    image: "/assets/water.png",
     description: "Ocean protector commanding tides and crushing waves.",
     stats: {
       power: 85,
@@ -37,7 +32,7 @@ export const cards: Card[] = [
   {
     id: "3",
     title: "Earth Titan",
-    image: EarthIMG,
+    image: "/assets/mountain.png",
     description: "Unwavering force of mountains and earth",
     stats: {
       power: 80,
@@ -51,7 +46,7 @@ export const cards: Card[] = [
   {
     id: "4",
     title: "Fire Phoenix",
-    image: PhoenixIMG,
+    image: "/assets/phoenix.png",
     description: "Reborn in flames, striking fast as lightning.",
     stats: {
       power: 88,
@@ -65,7 +60,7 @@ export const cards: Card[] = [
   {
     id: "5",
     title: "Air Vortex",
-    image: AirVortexIMG,
+    image: "/assets/air-vortex.png",
     description: "Swift wind spirit that tears through the skies.",
     stats: {
       power: 78,
