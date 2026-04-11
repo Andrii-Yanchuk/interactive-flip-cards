@@ -14,6 +14,8 @@ import wehSfx from "../assets/sound/weh.wav";
 import { useEffect } from "react";
 import { useCardSound } from "../hooks/useCardSound";
 import { useCardFlip } from "../hooks/useCardFlip";
+import { CardBack } from "./CardBack";
+import { CardFront } from "./CardFront";
 
 interface CardItemProps {
   card: Card;
@@ -64,6 +66,10 @@ export function CardItem({
     onSoundMouseLeave();
     unflip();
   };
+
+  const rarityLabel = (card.stats.rarity[0].toUpperCase() +
+    card.stats.rarity.slice(1)) as "Common" | "Rare" | "Epic" | "Legendary";
+
   return (
     <div
       className="group w-54 h-80 lg:w-110 lg:h-80 xl:w-80 perspective"
@@ -80,71 +86,24 @@ export function CardItem({
           isFlipped && "rotate-y-180",
         )}
       >
-        {/* FRONT */}
-        <div className="absolute w-full h-full backface-hidden rounded-2xl bg-[var(--code-bg)] border border-[color:var(--border)] shadow-[var(--shadow)]">
-          <Star
-            size={34}
-            className={classNames("text-yellow-500 absolute right-2 top-2", {
-              "fill-yellow-500": card.isFavorite,
-            })}
-          />
+        <CardFront
+          title={card.title}
+          imageUrl={card.imageUrl}
+          categoryLabel={categoryLabel}
+          CategoryIcon={CategoryIcon}
+          categoryClassName={categoryClassName}
+          isFavorite={card.isFavorite === true}
+          onToggleFavorite={() => onToggleFavorite(card.id)}
+        />
 
-          <img src={card.imageUrl} alt={card.title} />
-
-          <div
-            className={classNames(
-              "flex items-center gap-2 w-fit p-2 rounded-lg mt-6 ml-3 mb-6",
-              category.className,
-            )}
-          >
-            <CategoryIcon size={24} />
-            <p>{category.label}</p>
-          </div>
-
-          <h3 className="text-xl font-bold text-[color:var(--text-h)]">
-            {card.title}
-          </h3>
-        </div>
-
-        {/* BACK */}
-        <div className="absolute w-full h-full backface-hidden rotate-y-180 rounded-2xl bg-[var(--code-bg)] border border-[color:var(--border)] shadow-[var(--shadow)] p-4 text-[color:var(--text-h)] flex flex-col">
-          <div className="flex items-center justify-center mb-4 lg:justify-between">
-            <h3
-              className={classNames(
-                "font-bold text-[12px] px-5 py-2 rounded-3xl lg:text-xl  lg:px-0 lg:py-0 lg:rounded-none lg:bg-transparent",
-                rarityClasses[card.stats.rarity],
-              )}
-            >
-              {card.title}
-            </h3>
-            <div className="hidden lg:flex items-center gap-2 ">
-              <button onClick={() => onToggleFavorite(card.id)}>
-                <Star
-                  className={classNames(
-                    "text-yellow-500 cursor-pointer lg:size-6",
-                    {
-                      "fill-yellow-500": card.isFavorite,
-                    },
-                  )}
-                />
-              </button>
-              <div
-                className={classNames(
-                  "w-fit rounded-3xl py-2 px-3 font-bold text-sm text-white",
-                  rarityClasses[card.stats.rarity],
-                )}
-              >
-                {card.stats.rarity[0].toUpperCase() +
-                  card.stats.rarity.slice(1)}
-              </div>
-            </div>
-          </div>
-
-          <p className="mb-4 text-[12px] text-[color:var(--text)]">
-            {card.description}
-          </p>
-
-          <StatBar
+        <CardBack
+          title={card.title}
+          description={card.description}
+          rarity={rarityLabel}
+          rarityClassName={rarityClassName}
+          isFavorite={card.isFavorite === true}
+          onToggleFavorite={() => onToggleFavorite(card.id)}
+          onDelete={() => onDelete(card.id)}
             power={card.stats.power}
             defense={card.stats.defense}
             speed={card.stats.speed}
