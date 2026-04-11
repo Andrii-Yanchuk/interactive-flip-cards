@@ -59,7 +59,7 @@ export function CardItem({
   const CategoryIcon = category.icon;
   return (
     <div
-      className="group w-120 h-100 perspective"
+      className="group w-54 h-80 lg:w-110 lg:h-80 xl:w-80 perspective"
       onMouseEnter={() => playCard()}
       onMouseLeave={() => playWeh()}
     >
@@ -90,15 +90,24 @@ export function CardItem({
 
         {/* BACK */}
         <div className="absolute w-full h-full backface-hidden rotate-y-180 rounded-2xl bg-gray-800 p-4 text-white flex flex-col">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="font-bold text-xl ">{card.title}</h3>
-            <div className="flex items-center gap-2">
+          <div className="flex items-center justify-center mb-4 lg:justify-between">
+            <h3
+              className={classNames(
+                "font-bold text-[12px] px-5 py-2 rounded-3xl lg:text-xl  lg:px-0 lg:py-0 lg:rounded-none lg:bg-transparent",
+                rarityClasses[card.stats.rarity],
+              )}
+            >
+              {card.title}
+            </h3>
+            <div className="hidden lg:flex items-center gap-2 ">
               <button onClick={() => onToggleFavorite(card.id)}>
                 <Star
-                  size={34}
-                  className={classNames("text-yellow-500 cursor-pointer", {
-                    "fill-yellow-500": card.isFavorite,
-                  })}
+                  className={classNames(
+                    "text-yellow-500 cursor-pointer lg:size-6",
+                    {
+                      "fill-yellow-500": card.isFavorite,
+                    },
+                  )}
                 />
               </button>
               <div
@@ -113,7 +122,7 @@ export function CardItem({
             </div>
           </div>
 
-          <p className="mb-4">{card.description}</p>
+          <p className="mb-4 text-[12px]">{card.description}</p>
 
           <StatBar
             power={card.stats.power}
@@ -121,13 +130,25 @@ export function CardItem({
             speed={card.stats.speed}
           />
 
-          <button
-            onClick={() => onDelete(card.id)}
-            className="w-full py-2 rounded-lg bg-red-500 text-white font-bold hover:bg-red-600 cursor-pointer transition-colors flex items-center justify-center gap-2 mt-auto"
-          >
-            <Trash2 size={20} />
-            Delete Card
-          </button>
+          <div className="flex items-center justify-between lg:justify-end gap-4">
+            <button onClick={() => onToggleFavorite(card.id)}>
+              <Star
+                className={classNames(
+                  "text-yellow-500 cursor-pointer lg:hidden ",
+                  {
+                    "fill-yellow-500": card.isFavorite,
+                  },
+                )}
+              />
+            </button>
+            <button
+              onClick={() => onDelete(card.id)}
+              className="w-fit p-2 lg:w-full lg:py-2 rounded-lg bg-red-500 text-white font-bold hover:bg-red-600 cursor-pointer transition-colors flex items-center justify-center gap-2 mt-auto"
+            >
+              <Trash2 size={20} />
+              <span className="hidden lg:block">Delete Card</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>

@@ -6,7 +6,7 @@ import { Card } from "./types/CardType";
 import { CardItem } from "./components/Card";
 import { AddCardForm } from "./components/AddCardForm";
 import { Header } from "./components/Header";
-import { log } from "console";
+import { CardGrid } from "./components/CardGrid";
 
 function App() {
   const [cards, setCards] = useState<Card[]>(cardsData);
@@ -86,14 +86,11 @@ function App() {
             onAddCard={addCard}
           />
         )}
-        {cards.map((card) => (
-          <CardItem
-            key={card.id}
-            card={card}
-            onDelete={deleteCard}
-            onToggleFavorite={toggleFavorite}
-          />
-        ))}
+        <CardGrid
+          cards={cards}
+          onDelete={deleteCard}
+          onToggleFavorite={toggleFavorite}
+        />
       </main>
     </div>
   );
