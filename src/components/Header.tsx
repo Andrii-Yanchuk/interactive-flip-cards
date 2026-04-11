@@ -1,11 +1,18 @@
-import { Moon, Star } from "lucide-react";
+import { Moon, Star, Volume2, VolumeX } from "lucide-react";
 
 interface HeaderProps {
   totalCards: number;
   favoriteCards: number;
+  isSoundOn: boolean;
+  toggleSound: () => void;
 }
 
-export function Header({ totalCards, favoriteCards }: HeaderProps) {
+export function Header({
+  totalCards,
+  favoriteCards,
+  isSoundOn,
+  toggleSound,
+}: HeaderProps) {
   return (
     <header className="w-full flex justify-center border-b-2 border-gray-500 mb-4">
       <div className="container flex items-center justify-between">
@@ -20,6 +27,12 @@ export function Header({ totalCards, favoriteCards }: HeaderProps) {
             <Star className="fill-yellow-400 text-yellow-400" />
             {favoriteCards}/{totalCards}
           </div>
+          <button
+            onClick={toggleSound}
+            className="border text-white p-4 rounded-full hover:bg-blue-600 cursor-pointer"
+          >
+            {isSoundOn ? <Volume2 /> : <VolumeX />}
+          </button>
           <button className="bg-blue-500 text-white p-4 rounded-full hover:bg-blue-600 cursor-pointer">
             <Moon />
           </button>

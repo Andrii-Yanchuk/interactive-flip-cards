@@ -9,6 +9,7 @@ interface CardGridProps {
   handleDragStart: (e: React.DragEvent, index: number) => void;
   handleDragOver: (e: React.DragEvent, index: number) => void;
   handleDragEnd: () => void;
+  isSoundOn: boolean;
 }
 
 export function CardGrid({
@@ -19,6 +20,7 @@ export function CardGrid({
   handleDragStart,
   handleDragOver,
   handleDragEnd,
+  isSoundOn,
 }: CardGridProps) {
   if (cards.length === 0) {
     return (
@@ -46,6 +48,7 @@ export function CardGrid({
           handleDragStart={handleDragStart}
           handleDragOver={handleDragOver}
           handleDragEnd={handleDragEnd}
+          isSoundOn={isSoundOn}
         />
       ))}
     </div>

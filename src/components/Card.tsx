@@ -52,6 +52,7 @@ interface CardItemProps {
   handleDragStart: (e: React.DragEvent, index: number) => void;
   handleDragOver: (e: React.DragEvent, index: number) => void;
   handleDragEnd: () => void;
+  isSoundOn: boolean;
 }
 
 export function CardItem({
@@ -63,17 +64,23 @@ export function CardItem({
   handleDragStart,
   handleDragOver,
   handleDragEnd,
+  isSoundOn,
 }: CardItemProps) {
   const [playCard] = useSound(cardSfx);
   const [playWeh] = useSound(wehSfx);
+  const safePlay = (playFn: () => void) => {
+    if (isSoundOn) {
+      playFn();
+    }
+  };
 
   const category = categoryConfig[card.category];
   const CategoryIcon = category.icon;
   return (
     <div
       className="group w-54 h-80 lg:w-110 lg:h-80 xl:w-80 perspective"
-      onMouseEnter={() => playCard()}
-      onMouseLeave={() => playWeh()}
+      onMouseEnter={() => safePlay(playCard)}
+      onMouseLeave={() => safePlay(playWeh)}
       draggable
       onDragStart={(e) => handleDragStart(e, index)}
       onDragOver={(e) => handleDragOver(e, index)}

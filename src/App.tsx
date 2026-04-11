@@ -22,6 +22,11 @@ function App() {
   const [rarity, setRarity] = useState<
     "common" | "rare" | "epic" | "legendary"
   >("common");
+  const [isSoundOn, setIsSoundOn] = useState(false);
+
+  const toggleSound = () => {
+    setIsSoundOn((prev) => !prev);
+  };
 
   const reorderCards = useCallback((fromIndex: number, toIndex: number) => {
     setCards((prev) => {
@@ -60,7 +65,12 @@ function App() {
 
   return (
     <div className="app flex flex-col items-center gap-4">
-      <Header totalCards={totalCards} favoriteCards={favoriteCards} />
+      <Header
+        totalCards={totalCards}
+        favoriteCards={favoriteCards}
+        isSoundOn={isSoundOn}
+        toggleSound={toggleSound}
+      />
       <main className="container flex flex-col items-center gap-4">
         <button
           onClick={toggleAddForm}
@@ -107,6 +117,7 @@ function App() {
           handleDragStart={handleDragStart}
           handleDragOver={handleDragOver}
           handleDragEnd={handleDragEnd}
+          isSoundOn={isSoundOn}
         />
       </main>
     </div>
