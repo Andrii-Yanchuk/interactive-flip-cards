@@ -23,16 +23,20 @@ export function CardFront({
 }: CardFrontProps) {
   return (
     <div className="absolute w-full h-full backface-hidden rounded-2xl bg-(--code-bg) border border-(--border) shadow-(--shadow)">
+      <img
+        src={imageUrl}
+        alt={title}
+        className="w-full h-36 object-cover rounded-2xl"
+      />
+
       <button type="button" onClick={onToggleFavorite}>
         <Star
           size={34}
-          className={classNames("text-yellow-500 absolute right-2 top-2", {
+          className={classNames("text-yellow-500 absolute right-2 top-2 z-10", {
             "fill-yellow-500": isFavorite,
           })}
         />
       </button>
-
-      <img src={imageUrl} alt={title} />
 
       <div
         className={classNames(
