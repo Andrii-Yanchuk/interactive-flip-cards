@@ -93,7 +93,7 @@ export function CardItem({
         )}
       >
         {/* FRONT */}
-        <div className="absolute w-full h-full backface-hidden rounded-2xl bg-[#1F2937]">
+        <div className="absolute w-full h-full backface-hidden rounded-2xl bg-[var(--code-bg)] border border-[color:var(--border)] shadow-[var(--shadow)]">
           <Star
             size={34}
             className={classNames("text-yellow-500 absolute right-2 top-2", {
@@ -113,11 +113,13 @@ export function CardItem({
             <p>{category.label}</p>
           </div>
 
-          <h3 className="text-xl font-bold text-white">{card.title}</h3>
+          <h3 className="text-xl font-bold text-[color:var(--text-h)]">
+            {card.title}
+          </h3>
         </div>
 
         {/* BACK */}
-        <div className="absolute w-full h-full backface-hidden rotate-y-180 rounded-2xl bg-gray-800 p-4 text-white flex flex-col">
+        <div className="absolute w-full h-full backface-hidden rotate-y-180 rounded-2xl bg-[var(--code-bg)] border border-[color:var(--border)] shadow-[var(--shadow)] p-4 text-[color:var(--text-h)] flex flex-col">
           <div className="flex items-center justify-center mb-4 lg:justify-between">
             <h3
               className={classNames(
@@ -150,7 +152,9 @@ export function CardItem({
             </div>
           </div>
 
-          <p className="mb-4 text-[12px]">{card.description}</p>
+          <p className="mb-4 text-[12px] text-[color:var(--text)]">
+            {card.description}
+          </p>
 
           <StatBar
             power={card.stats.power}

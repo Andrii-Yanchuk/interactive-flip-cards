@@ -92,13 +92,13 @@ export function AddCardForm({
     <form
       id="add-card-form"
       onSubmit={handleSubmit}
-      className="p-4 space-y-4 border border-gray-700 rounded-2xl"
+      className="p-4 space-y-4 border border-[color:var(--border)] rounded-2xl bg-[var(--code-bg)] text-[color:var(--text-h)] shadow-[var(--shadow)]"
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="flex flex-col space-y-2">
           <p className="flex">Title</p>
           <input
-            className="bg-background rounded-xl py-1 px-2 border focus:border-blue-500 outline-none"
+            className="bg-[var(--bg)] text-[color:var(--text-h)] rounded-xl py-1 px-2 border border-[color:var(--border)] focus:border-blue-500 outline-none"
             id="title"
             placeholder="Enter name"
             value={title}
@@ -110,7 +110,7 @@ export function AddCardForm({
         <div className="flex flex-col space-y-2">
           <p className="flex">Image URL (optional)</p>
           <input
-            className="bg-background rounded-xl py-1 px-2 border focus:border-blue-500 outline-none"
+            className="bg-[var(--bg)] text-[color:var(--text-h)] rounded-xl py-1 px-2 border border-[color:var(--border)] focus:border-blue-500 outline-none"
             id="imageUrl"
             value={imageUrl}
             onChange={(e) => setImageUrl(e.target.value)}
@@ -126,7 +126,7 @@ export function AddCardForm({
           placeholder="Describe your creature..."
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          className="w-full px-3 py-2 text-sm bg-background border focus:border-blue-500  rounded-lg resize-none h-20 outline-none"
+          className="w-full px-3 py-2 text-sm bg-[var(--bg)] text-[color:var(--text-h)] border border-[color:var(--border)] focus:border-blue-500 rounded-lg resize-none h-20 outline-none"
         />
       </div>
 
@@ -142,7 +142,7 @@ export function AddCardForm({
                 onClick={() => setCategory(cat.value)}
                 data-selected={category === cat.value}
                 className={classNames(
-                  "flex flex-col items-center gap-1 p-2 rounded-lg border border-gray-800 hover:border-blue-500 cursor-pointer",
+                  "flex flex-col items-center gap-1 p-2 rounded-lg border border-[color:var(--border)] hover:border-blue-500 cursor-pointer",
                   "transition-all duration-200 hover:border-primary/50",
                   cat.className,
                 )}
@@ -202,7 +202,7 @@ export function AddCardForm({
                 e.target.value as "common" | "rare" | "epic" | "legendary",
               )
             }
-            className="w-full bg-background rounded-xl py-1 px-2 border focus:border-blue-500 outline-none"
+            className="w-full bg-[var(--bg)] text-[color:var(--text-h)] rounded-xl py-1 px-2 border border-[color:var(--border)] focus:border-blue-500 outline-none"
           >
             <option value="common">Common</option>
             <option value="rare">Rare</option>
@@ -216,7 +216,7 @@ export function AddCardForm({
         <button
           type="submit"
           disabled={!title.trim()}
-          className="bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 cursor-pointer flex items-center  disabled:opacity-50 hover:disabled:bg-blue-500 disabled:cursor-default"
+          className="bg-[var(--accent)] text-white py-2 px-4 rounded-lg hover:opacity-90 cursor-pointer flex items-center disabled:opacity-50 disabled:cursor-default"
         >
           <Plus size={24} className="inline-block mr-2" />
           Add Card
@@ -224,7 +224,7 @@ export function AddCardForm({
         <button
           type="button"
           onClick={resetForm}
-          className="bg-gray-700 text-white py-2 px-4 rounded-lg hover:bg-gray-600 cursor-pointer"
+          className="bg-[var(--bg)] text-[color:var(--text-h)] py-2 px-4 rounded-lg border border-[color:var(--border)] hover:bg-[var(--accent-bg)] cursor-pointer"
         >
           Reset
         </button>

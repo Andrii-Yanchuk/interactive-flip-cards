@@ -25,10 +25,10 @@ export function CardGrid({
   if (cards.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center">
-        <h3 className="text-lg font-semibold text-foreground mb-2">
+        <h3 className="text-lg font-semibold text-[color:var(--text-h)] mb-2">
           No cards yet
         </h3>
-        <p className="text-muted-foreground mb-4">
+        <p className="text-[color:var(--text)] mb-4">
           Add your first card to start your collection
         </p>
       </div>
