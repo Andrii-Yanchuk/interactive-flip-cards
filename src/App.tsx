@@ -1,5 +1,5 @@
 import "./App.css";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { Plus, X } from "lucide-react";
 import { cards as cardsData } from "./data/cards";
 import { Card } from "./types/CardType";
@@ -7,6 +7,7 @@ import { CardItem } from "./components/Card";
 import { AddCardForm } from "./components/AddCardForm";
 import { Header } from "./components/Header";
 import { CardGrid } from "./components/CardGrid";
+import { useDragAndDrop } from "./hooks/useDragAndDrop";
 
 function App() {
   const [cards, setCards] = useState<Card[]>(cardsData);
@@ -21,6 +22,18 @@ function App() {
   const [rarity, setRarity] = useState<
     "common" | "rare" | "epic" | "legendary"
   >("common");
+
+  const reorderCards = useCallback((fromIndex: number, toIndex: number) => {
+    setCards((prev) => {
+      const newCards = [...prev];
+      const [draggedCard] = newCards.splice(fromIndex, 1);
+      newCards.splice(toIndex, 0, draggedCard);
+      return newCards;
+    });
+  }, []);
+
+  const { isDragging, handleDragStart, handleDragOver, handleDragEnd } =
+    useDragAndDrop(reorderCards);
 
   const addCard = (newCard: Card) => {
     setCards([...cards, newCard]);
@@ -90,6 +103,10 @@ function App() {
           cards={cards}
           onDelete={deleteCard}
           onToggleFavorite={toggleFavorite}
+          isDragging={isDragging}
+          handleDragStart={handleDragStart}
+          handleDragOver={handleDragOver}
+          handleDragEnd={handleDragEnd}
         />
       </main>
     </div>

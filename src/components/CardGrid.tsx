@@ -5,9 +5,21 @@ interface CardGridProps {
   cards: Card[];
   onDelete: (id: string) => void;
   onToggleFavorite: (id: string) => void;
+  isDragging: boolean;
+  handleDragStart: (e: React.DragEvent, index: number) => void;
+  handleDragOver: (e: React.DragEvent, index: number) => void;
+  handleDragEnd: () => void;
 }
 
-export function CardGrid({ cards, onDelete, onToggleFavorite }: CardGridProps) {
+export function CardGrid({
+  cards,
+  onDelete,
+  onToggleFavorite,
+  isDragging,
+  handleDragStart,
+  handleDragOver,
+  handleDragEnd,
+}: CardGridProps) {
   if (cards.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center">
@@ -23,12 +35,17 @@ export function CardGrid({ cards, onDelete, onToggleFavorite }: CardGridProps) {
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 justify-items-center">
-      {cards.map((card) => (
+      {cards.map((card, index) => (
         <CardItem
           key={card.id}
           card={card}
+          index={index}
           onDelete={onDelete}
           onToggleFavorite={onToggleFavorite}
+          isDragging={isDragging}
+          handleDragStart={handleDragStart}
+          handleDragOver={handleDragOver}
+          handleDragEnd={handleDragEnd}
         />
       ))}
     </div>

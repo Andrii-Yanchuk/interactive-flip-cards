@@ -43,15 +43,27 @@ const rarityClasses = {
   legendary: "bg-yellow-500",
 };
 
-export function CardItem({
-  card,
-  onDelete,
-  onToggleFavorite,
-}: {
+interface CardItemProps {
   card: Card;
+  index: number;
   onDelete: (id: string) => void;
   onToggleFavorite: (id: string) => void;
-}) {
+  isDragging: boolean;
+  handleDragStart: (e: React.DragEvent, index: number) => void;
+  handleDragOver: (e: React.DragEvent, index: number) => void;
+  handleDragEnd: () => void;
+}
+
+export function CardItem({
+  card,
+  index,
+  onDelete,
+  onToggleFavorite,
+  isDragging,
+  handleDragStart,
+  handleDragOver,
+  handleDragEnd,
+}: CardItemProps) {
   const [playCard] = useSound(cardSfx);
   const [playWeh] = useSound(wehSfx);
 
@@ -62,8 +74,17 @@ export function CardItem({
       className="group w-54 h-80 lg:w-110 lg:h-80 xl:w-80 perspective"
       onMouseEnter={() => playCard()}
       onMouseLeave={() => playWeh()}
+      draggable
+      onDragStart={(e) => handleDragStart(e, index)}
+      onDragOver={(e) => handleDragOver(e, index)}
+      onDragEnd={handleDragEnd}
     >
-      <div className="relative w-full h-full transition-transform duration-500 transform-style preserve-3d group-hover:rotate-y-180">
+      <div
+        className={classNames(
+          "relative w-full h-full transition-transform duration-500 transform-style preserve-3d cursor-grab",
+          !isDragging && "group-hover:rotate-y-180",
+        )}
+      >
         {/* FRONT */}
         <div className="absolute w-full h-full backface-hidden rounded-2xl bg-[#1F2937]">
           <Star
