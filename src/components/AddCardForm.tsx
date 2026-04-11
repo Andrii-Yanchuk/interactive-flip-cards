@@ -24,11 +24,11 @@ interface AddFormProps {
 }
 
 const placeholderImage = [
-  "/assets/dragon.png",
-  "/assets/water.png",
-  "/assets/mountain.png",
-  "/assets/phoenix.png",
-  "/assets/air-vortex.png",
+  "./images/dragon.png",
+  "./images/water.png",
+  "./images/mountain.png",
+  "./images/phoenix.png",
+  "./images/air-vortex.png",
 ];
 
 export function AddCardForm({
