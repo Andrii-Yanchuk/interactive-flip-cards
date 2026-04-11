@@ -5,6 +5,8 @@ import { AddCardForm } from "./components/AddCardForm";
 import { Header } from "./components/Header";
 import { CardGrid } from "./components/CardGrid";
 import { useDragAndDrop } from "./hooks/useDragAndDrop";
+import { useAddCardForm } from "./hooks/useAddCardForm";
+import { useAddCardSubmit } from "./hooks/useAddCardSubmit";
 import { useCardCollection } from "./hooks/useCardCollection";
 import { useSoundToggle } from "./hooks/useSoundToggle";
 import { useTheme } from "./hooks/useTheme";
@@ -24,18 +26,40 @@ function App() {
 
   const { isSoundOn, toggleSound } = useSoundToggle();
 
-  const toggleSound = () => {
-    setIsSoundOn((prev) => !prev);
-  };
+  const {
+    title,
+    setTitle,
+    imageUrl,
+    setImageUrl,
+    description,
+    setDescription,
+    category,
+    setCategory,
+    power,
+    setPower,
+    defense,
+    setDefense,
+    speed,
+    setSpeed,
+    rarity,
+    setRarity,
+    showAddForm,
+    toggleAddForm,
+    resetForm,
+  } = useAddCardForm();
 
-  const reorderCards = useCallback((fromIndex: number, toIndex: number) => {
-    setCards((prev) => {
-      const newCards = [...prev];
-      const [draggedCard] = newCards.splice(fromIndex, 1);
-      newCards.splice(toIndex, 0, draggedCard);
-      return newCards;
-    });
-  }, []);
+  const { isSubmitDisabled, handleSubmit } = useAddCardSubmit({
+    title,
+    imageUrl,
+    description,
+    category,
+    power,
+    defense,
+    speed,
+    rarity,
+    onAddCard: addCard,
+    onAfterSubmit: resetForm,
+  });
 
   const { isDragging, handleDragStart, handleDragOver, handleDragEnd } =
     useDragAndDrop(reorderCards);
@@ -85,7 +109,9 @@ function App() {
             setSpeed={setSpeed}
             rarity={rarity}
             setRarity={setRarity}
-            onAddCard={addCard}
+            onSubmit={handleSubmit}
+            onReset={resetForm}
+            isSubmitDisabled={isSubmitDisabled}
           />
         )}
         <CardGrid
