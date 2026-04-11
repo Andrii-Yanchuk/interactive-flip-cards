@@ -5,11 +5,22 @@ import { AddCardForm } from "./components/AddCardForm";
 import { Header } from "./components/Header";
 import { CardGrid } from "./components/CardGrid";
 import { useDragAndDrop } from "./hooks/useDragAndDrop";
+import { useCardCollection } from "./hooks/useCardCollection";
 import { useSoundToggle } from "./hooks/useSoundToggle";
 import { useTheme } from "./hooks/useTheme";
 
 function App() {
   const { isDark, toggleTheme } = useTheme();
+
+  const {
+    cards,
+    totalCards,
+    favoriteCards,
+    addCard,
+    deleteCard,
+    toggleFavorite,
+    reorderCards,
+  } = useCardCollection({ initialCards: cardsData });
 
   const { isSoundOn, toggleSound } = useSoundToggle();
 

@@ -1,14 +1,5 @@
 import { Card } from "@/types/CardType";
 import classNames from "classnames";
-import {
-  Star,
-  Droplets,
-  Flame,
-  MountainIcon,
-  Wind,
-  Trash2,
-} from "lucide-react";
-import { StatBar } from "./StatBar";
 import cardSfx from "../assets/sound/card.wav";
 import wehSfx from "../assets/sound/weh.wav";
 import { useEffect } from "react";
@@ -108,31 +99,10 @@ export function CardItem({
           isFavorite={card.isFavorite === true}
           onToggleFavorite={() => onToggleFavorite(card.id)}
           onDelete={() => onDelete(card.id)}
-            power={card.stats.power}
-            defense={card.stats.defense}
-            speed={card.stats.speed}
-          />
-
-          <div className="flex items-center justify-between lg:justify-end gap-4">
-            <button onClick={() => onToggleFavorite(card.id)}>
-              <Star
-                className={classNames(
-                  "text-yellow-500 cursor-pointer lg:hidden ",
-                  {
-                    "fill-yellow-500": card.isFavorite,
-                  },
-                )}
-              />
-            </button>
-            <button
-              onClick={() => onDelete(card.id)}
-              className="w-fit p-2 lg:w-full lg:py-2 rounded-lg bg-red-500 text-white font-bold hover:bg-red-600 cursor-pointer transition-colors flex items-center justify-center gap-2 mt-auto"
-            >
-              <Trash2 size={20} />
-              <span className="hidden lg:block">Delete Card</span>
-            </button>
-          </div>
-        </div>
+          power={card.stats.power}
+          defense={card.stats.defense}
+          speed={card.stats.speed}
+        />
       </div>
     </div>
   );
