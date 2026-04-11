@@ -1,4 +1,5 @@
 import { Moon, Star, Volume2, VolumeX } from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle";
 
 interface HeaderProps {
   totalCards: number;
@@ -33,9 +34,7 @@ export function Header({
           >
             {isSoundOn ? <Volume2 /> : <VolumeX />}
           </button>
-          <button className="bg-blue-500 text-white p-4 rounded-full hover:bg-blue-600 cursor-pointer">
-            <Moon />
-          </button>
+          <ThemeToggle />
         </div>
       </div>
     </header>
