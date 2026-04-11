@@ -2,6 +2,8 @@
 
 An interactive card collection application built with React, TypeScript, and Vite. Collect, manage, and interact with elemental-themed cards featuring flip animations, sound effects, and customizable themes.
 
+![Screenshot](https://github.com/Andrii-Yanchuk/interactive-flip-cards/blob/feature/flip-cards/public/images/Screenshot%202026-04-11%20181041.png)
+
 ## Features
 
 - **Interactive Card Flipping**: Smooth 3D flip animations for card fronts and backs
