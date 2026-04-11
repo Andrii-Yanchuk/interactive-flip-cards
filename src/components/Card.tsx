@@ -11,37 +11,9 @@ import {
 import { StatBar } from "./StatBar";
 import cardSfx from "../assets/sound/card.wav";
 import wehSfx from "../assets/sound/weh.wav";
-import useSound from "use-sound";
-
-const categoryConfig = {
-  fire: {
-    icon: Flame,
-    label: "Fire",
-    className: "bg-[var(--fire)] text-white",
-  },
-  water: {
-    icon: Droplets,
-    label: "Water",
-    className: "bg-[var(--water)] text-white",
-  },
-  earth: {
-    icon: MountainIcon,
-    label: "Earth",
-    className: "bg-[var(--earth)] text-white",
-  },
-  air: {
-    icon: Wind,
-    label: "Air",
-    className: "bg-[var(--air)] text-white",
-  },
-};
-
-const rarityClasses = {
-  common: "bg-slate-500",
-  rare: "bg-blue-500",
-  epic: "bg-purple-600",
-  legendary: "bg-yellow-500",
-};
+import { useEffect } from "react";
+import { useCardSound } from "../hooks/useCardSound";
+import { useCardFlip } from "../hooks/useCardFlip";
 
 interface CardItemProps {
   card: Card;
@@ -66,21 +38,37 @@ export function CardItem({
   handleDragEnd,
   isSoundOn,
 }: CardItemProps) {
-  const [playCard] = useSound(cardSfx);
-  const [playWeh] = useSound(wehSfx);
-  const safePlay = (playFn: () => void) => {
-    if (isSoundOn) {
-      playFn();
+  const { onMouseEnter: onSoundMouseEnter, onMouseLeave: onSoundMouseLeave } =
+    useCardSound({
+      isSoundOn,
+      hoverSoundUrl: cardSfx,
+      leaveSoundUrl: wehSfx,
+    });
+
+  const { isFlipped, flip, unflip } = useCardFlip();
+
+  useEffect(() => {
+    if (isDragging) {
+      unflip();
+    }
+  }, [isDragging, unflip]);
+
+  const handleMouseEnter = () => {
+    onSoundMouseEnter();
+    if (!isDragging) {
+      flip();
     }
   };
 
-  const category = categoryConfig[card.category];
-  const CategoryIcon = category.icon;
+  const handleMouseLeave = () => {
+    onSoundMouseLeave();
+    unflip();
+  };
   return (
     <div
       className="group w-54 h-80 lg:w-110 lg:h-80 xl:w-80 perspective"
-      onMouseEnter={() => safePlay(playCard)}
-      onMouseLeave={() => safePlay(playWeh)}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
       draggable
       onDragStart={(e) => handleDragStart(e, index)}
       onDragOver={(e) => handleDragOver(e, index)}
@@ -89,7 +77,7 @@ export function CardItem({
       <div
         className={classNames(
           "relative w-full h-full transition-transform duration-500 transform-style preserve-3d cursor-grab",
-          !isDragging && "group-hover:rotate-y-180",
+          isFlipped && "rotate-y-180",
         )}
       >
         {/* FRONT */}

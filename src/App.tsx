@@ -5,24 +5,13 @@ import { AddCardForm } from "./components/AddCardForm";
 import { Header } from "./components/Header";
 import { CardGrid } from "./components/CardGrid";
 import { useDragAndDrop } from "./hooks/useDragAndDrop";
+import { useSoundToggle } from "./hooks/useSoundToggle";
 import { useTheme } from "./hooks/useTheme";
 
 function App() {
   const { isDark, toggleTheme } = useTheme();
 
-  const [cards, setCards] = useState<Card[]>(cardsData);
-  const [showAddForm, setShowAddForm] = useState(false);
-  const [title, setTitle] = useState("");
-  const [imageUrl, setImageUrl] = useState("");
-  const [description, setDescription] = useState("");
-  const [category, setCategory] = useState("fire");
-  const [power, setPower] = useState(50);
-  const [defense, setDefense] = useState(50);
-  const [speed, setSpeed] = useState(50);
-  const [rarity, setRarity] = useState<
-    "common" | "rare" | "epic" | "legendary"
-  >("common");
-  const [isSoundOn, setIsSoundOn] = useState(false);
+  const { isSoundOn, toggleSound } = useSoundToggle();
 
   const toggleSound = () => {
     setIsSoundOn((prev) => !prev);
