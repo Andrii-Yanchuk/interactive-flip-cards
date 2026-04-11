@@ -12,6 +12,7 @@ import { StatBar } from "./StatBar";
 import cardSfx from "../assets/sound/card.wav";
 import wehSfx from "../assets/sound/weh.wav";
 import { useEffect } from "react";
+import { useCardMeta } from "../hooks/useCardMeta";
 import { useCardSound } from "../hooks/useCardSound";
 import { useCardFlip } from "../hooks/useCardFlip";
 import { CardBack } from "./CardBack";
@@ -40,6 +41,9 @@ export function CardItem({
   handleDragEnd,
   isSoundOn,
 }: CardItemProps) {
+  const { categoryLabel, CategoryIcon, categoryClassName, rarityClassName } =
+    useCardMeta(card);
+
   const { onMouseEnter: onSoundMouseEnter, onMouseLeave: onSoundMouseLeave } =
     useCardSound({
       isSoundOn,
