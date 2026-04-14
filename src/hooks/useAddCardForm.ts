@@ -12,7 +12,6 @@ export interface AddCardFormState {
   defense: number;
   speed: number;
   rarity: CardRarity;
-  showAddForm: boolean;
 }
 
 export interface UseAddCardFormResult extends AddCardFormState {
@@ -24,7 +23,6 @@ export interface UseAddCardFormResult extends AddCardFormState {
   setDefense: (value: number) => void;
   setSpeed: (value: number) => void;
   setRarity: (value: CardRarity) => void;
-  toggleAddForm: () => void;
   resetForm: () => void;
 }
 
@@ -37,7 +35,6 @@ export function useAddCardForm(): UseAddCardFormResult {
   const [defense, setDefense] = useState(50);
   const [speed, setSpeed] = useState(50);
   const [rarity, setRarity] = useState<CardRarity>("common");
-  const [showAddForm, setShowAddForm] = useState(false);
 
   const resetForm = useCallback(() => {
     setTitle("");
@@ -48,10 +45,6 @@ export function useAddCardForm(): UseAddCardFormResult {
     setDefense(50);
     setSpeed(50);
     setRarity("common");
-  }, []);
-
-  const toggleAddForm = useCallback(() => {
-    setShowAddForm((prev) => !prev);
   }, []);
 
   return useMemo(
@@ -72,8 +65,6 @@ export function useAddCardForm(): UseAddCardFormResult {
       setSpeed,
       rarity,
       setRarity,
-      showAddForm,
-      toggleAddForm,
       resetForm,
     }),
     [
@@ -85,8 +76,6 @@ export function useAddCardForm(): UseAddCardFormResult {
       defense,
       speed,
       rarity,
-      showAddForm,
-      toggleAddForm,
       resetForm,
     ],
   );

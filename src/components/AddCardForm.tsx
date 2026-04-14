@@ -1,56 +1,55 @@
 import classNames from "classnames";
 import { Plus } from "lucide-react";
 import { categories } from "../data/categories";
-import type { SubmitEvent } from "react";
-import type { CardCategory, CardRarity } from "../hooks/useAddCardForm";
+import type { Card } from "../types/CardType";
+import {
+  useAddCardForm,
+  type CardCategory,
+  type CardRarity,
+} from "../hooks/useAddCardForm";
+import { useAddCardSubmit } from "../hooks/useAddCardSubmit";
 
 export interface AddCardFormProps {
-  title: string;
-  setTitle: (value: string) => void;
-  imageUrl: string;
-  setImageUrl: (value: string) => void;
-  description: string;
-  setDescription: (value: string) => void;
-  category: CardCategory;
-  setCategory: (value: CardCategory) => void;
-  power: number;
-  setPower: (value: number) => void;
-  defense: number;
-  setDefense: (value: number) => void;
-  speed: number;
-  setSpeed: (value: number) => void;
-  rarity: CardRarity;
-  setRarity: (value: CardRarity) => void;
-  onSubmit: (e: SubmitEvent<HTMLFormElement>) => void;
-  onReset: () => void;
-  isSubmitDisabled: boolean;
+  onAddCard: (card: Card) => void;
 }
 
-export function AddCardForm({
-  title,
-  setTitle,
-  imageUrl,
-  setImageUrl,
-  description,
-  setDescription,
-  category,
-  setCategory,
-  power,
-  setPower,
-  defense,
-  setDefense,
-  speed,
-  setSpeed,
-  rarity,
-  setRarity,
-  onSubmit,
-  onReset,
-  isSubmitDisabled,
-}: AddCardFormProps) {
+export function AddCardForm({ onAddCard }: AddCardFormProps) {
+  const {
+    title,
+    setTitle,
+    imageUrl,
+    setImageUrl,
+    description,
+    setDescription,
+    category,
+    setCategory,
+    power,
+    setPower,
+    defense,
+    setDefense,
+    speed,
+    setSpeed,
+    rarity,
+    setRarity,
+    resetForm,
+  } = useAddCardForm();
+
+  const { isSubmitDisabled, handleSubmit } = useAddCardSubmit({
+    title,
+    imageUrl,
+    description,
+    category,
+    power,
+    defense,
+    speed,
+    rarity,
+    onAddCard,
+    onAfterSubmit: resetForm,
+  });
   return (
     <form
       id="add-card-form"
-      onSubmit={onSubmit}
+      onSubmit={handleSubmit}
       className="p-4 space-y-4 border border-(--border) rounded-2xl bg-(--code-bg) text-(--text-h) shadow-(--shadow)"
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -178,7 +177,7 @@ export function AddCardForm({
         </button>
         <button
           type="button"
-          onClick={onReset}
+          onClick={resetForm}
           className="bg-(--bg) text-(--text-h) py-2 px-4 rounded-lg border border-(--border) hover:bg-(--accent-bg) cursor-pointer"
         >
           Reset

@@ -1,12 +1,11 @@
 import "./App.css";
 import { Plus, X } from "lucide-react";
+import { useState } from "react";
 import { cards as cardsData } from "./data/cards";
 import { AddCardForm } from "./components/AddCardForm";
 import { Header } from "./components/Header";
 import { CardGrid } from "./components/CardGrid";
 import { useDragAndDrop } from "./hooks/useDragAndDrop";
-import { useAddCardForm } from "./hooks/useAddCardForm";
-import { useAddCardSubmit } from "./hooks/useAddCardSubmit";
 import { useCardCollection } from "./hooks/useCardCollection";
 import { useSoundToggle } from "./hooks/useSoundToggle";
 import { useTheme } from "./hooks/useTheme";
@@ -26,40 +25,8 @@ function App() {
 
   const { isSoundOn, toggleSound } = useSoundToggle();
 
-  const {
-    title,
-    setTitle,
-    imageUrl,
-    setImageUrl,
-    description,
-    setDescription,
-    category,
-    setCategory,
-    power,
-    setPower,
-    defense,
-    setDefense,
-    speed,
-    setSpeed,
-    rarity,
-    setRarity,
-    showAddForm,
-    toggleAddForm,
-    resetForm,
-  } = useAddCardForm();
-
-  const { isSubmitDisabled, handleSubmit } = useAddCardSubmit({
-    title,
-    imageUrl,
-    description,
-    category,
-    power,
-    defense,
-    speed,
-    rarity,
-    onAddCard: addCard,
-    onAfterSubmit: resetForm,
-  });
+  const [showAddForm, setShowAddForm] = useState(false);
+  const toggleAddForm = () => setShowAddForm((prev) => !prev);
 
   const { isDragging, handleDragStart, handleDragOver, handleDragEnd } =
     useDragAndDrop(reorderCards);
@@ -91,29 +58,7 @@ function App() {
             </>
           )}
         </button>
-        {showAddForm && (
-          <AddCardForm
-            title={title}
-            setTitle={setTitle}
-            imageUrl={imageUrl}
-            setImageUrl={setImageUrl}
-            description={description}
-            setDescription={setDescription}
-            category={category}
-            setCategory={setCategory}
-            power={power}
-            setPower={setPower}
-            defense={defense}
-            setDefense={setDefense}
-            speed={speed}
-            setSpeed={setSpeed}
-            rarity={rarity}
-            setRarity={setRarity}
-            onSubmit={handleSubmit}
-            onReset={resetForm}
-            isSubmitDisabled={isSubmitDisabled}
-          />
-        )}
+        {showAddForm && <AddCardForm onAddCard={addCard} />}
         <CardGrid
           cards={cards}
           onDelete={deleteCard}
