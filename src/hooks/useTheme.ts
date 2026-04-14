@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 
-type ThemeMode = "light" | "dark";
+export const THEME_OPTIONS = {
+  LIGHT: "light",
+  DARK: "dark",
+} as const;
+
+export type ThemeMode = (typeof THEME_OPTIONS)[keyof typeof THEME_OPTIONS];
 
 export interface UseThemeResult {
   isDark: boolean;
@@ -18,19 +23,19 @@ function applyTheme(isDark: boolean) {
 function getInitialTheme(): ThemeMode {
   const savedTheme = localStorage.getItem(STORAGE_KEY);
 
-  if (savedTheme === "dark" || savedTheme === "light") {
-    return savedTheme;
+  if (savedTheme === THEME_OPTIONS.DARK || savedTheme === THEME_OPTIONS.LIGHT) {
+    return savedTheme as ThemeMode;
   }
 
   const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  return prefersDark ? "dark" : "light";
+  return prefersDark ? THEME_OPTIONS.DARK : THEME_OPTIONS.LIGHT;
 }
 
 export function useTheme(): UseThemeResult {
   const [theme, setThemeState] = useState<ThemeMode>(() => getInitialTheme());
 
   useEffect(() => {
-    const isDark = theme === "dark";
+    const isDark = theme === THEME_OPTIONS.DARK;
     applyTheme(isDark);
 
     try {
@@ -43,11 +48,13 @@ export function useTheme(): UseThemeResult {
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setThemeState((prev) => (prev === "dark" ? "light" : "dark"));
+    setThemeState((prev) =>
+      prev === THEME_OPTIONS.DARK ? THEME_OPTIONS.LIGHT : THEME_OPTIONS.DARK,
+    );
   }, []);
 
   return {
-    isDark: theme === "dark",
+    isDark: theme === THEME_OPTIONS.DARK,
     theme,
     setTheme,
     toggleTheme,
