@@ -10,5 +10,5 @@ export type Card = {
     rarity: "common" | "rare" | "epic" | "legendary";
   };
   category: "fire" | "water" | "earth" | "air";
-  isFavorite?: boolean;
+  isFavorite: boolean;
 };

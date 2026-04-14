@@ -44,12 +44,6 @@ export function CardItem({
 
   const { isFlipped, flip, unflip } = useCardFlip();
 
-  useEffect(() => {
-    if (isDragging) {
-      unflip();
-    }
-  }, [isDragging, unflip]);
-
   const handleMouseEnter = () => {
     onSoundMouseEnter();
     if (!isDragging) {
@@ -64,6 +58,12 @@ export function CardItem({
 
   const rarityLabel = (card.stats.rarity[0].toUpperCase() +
     card.stats.rarity.slice(1)) as "Common" | "Rare" | "Epic" | "Legendary";
+
+  useEffect(() => {
+    if (isDragging) {
+      unflip();
+    }
+  }, [isDragging, unflip]);
 
   return (
     <div
@@ -87,7 +87,7 @@ export function CardItem({
           categoryLabel={categoryLabel}
           CategoryIcon={CategoryIcon}
           categoryClassName={categoryClassName}
-          isFavorite={card.isFavorite === true}
+          isFavorite={card.isFavorite}
           onToggleFavorite={() => onToggleFavorite(card.id)}
         />
 
@@ -96,7 +96,7 @@ export function CardItem({
           description={card.description}
           rarity={rarityLabel}
           rarityClassName={rarityClassName}
-          isFavorite={card.isFavorite === true}
+          isFavorite={card.isFavorite}
           onToggleFavorite={() => onToggleFavorite(card.id)}
           onDelete={() => onDelete(card.id)}
           power={card.stats.power}
