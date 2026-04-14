@@ -2,54 +2,87 @@ import classNames from "classnames";
 import { Plus } from "lucide-react";
 import { categories } from "../data/categories";
 import type { Card } from "../types/CardType";
-import {
-  useAddCardForm,
-  type CardCategory,
-  type CardRarity,
-} from "../hooks/useAddCardForm";
-import { useAddCardSubmit } from "../hooks/useAddCardSubmit";
+import { useForm } from "react-hook-form";
+import type { CardCategory, CardRarity } from "../types/CardFormTypes";
 
 export interface AddCardFormProps {
   onAddCard: (card: Card) => void;
 }
 
+type FormValues = {
+  title: string;
+  imageUrl: string;
+  description: string;
+  category: CardCategory;
+  power: number;
+  defense: number;
+  speed: number;
+  rarity: CardRarity;
+};
+
 export function AddCardForm({ onAddCard }: AddCardFormProps) {
   const {
-    title,
-    setTitle,
-    imageUrl,
-    setImageUrl,
-    description,
-    setDescription,
-    category,
-    setCategory,
-    power,
-    setPower,
-    defense,
-    setDefense,
-    speed,
-    setSpeed,
-    rarity,
-    setRarity,
-    resetForm,
-  } = useAddCardForm();
-
-  const { isSubmitDisabled, handleSubmit } = useAddCardSubmit({
-    title,
-    imageUrl,
-    description,
-    category,
-    power,
-    defense,
-    speed,
-    rarity,
-    onAddCard,
-    onAfterSubmit: resetForm,
+    register,
+    handleSubmit,
+    reset,
+    watch,
+    setValue,
+    formState: { isSubmitting },
+  } = useForm<FormValues>({
+    defaultValues: {
+      title: "",
+      imageUrl: "",
+      description: "",
+      category: "fire" as CardCategory,
+      power: 50,
+      defense: 50,
+      speed: 50,
+      rarity: "common" as CardRarity,
+    },
   });
+
+  const category = watch("category");
+  const power = watch("power");
+  const defense = watch("defense");
+  const speed = watch("speed");
+  const rarity = watch("rarity");
+
+  const onSubmit = (data: FormValues) => {
+    const placeholderImages = [
+      "./images/dragon.png",
+      "./images/water.png",
+      "./images/mountain.png",
+      "./images/phoenix.png",
+      "./images/air-vortex.png",
+    ];
+
+    const image =
+      data.imageUrl.trim() ||
+      placeholderImages[Math.floor(Math.random() * placeholderImages.length)];
+
+    const newCard: Card = {
+      id: crypto.randomUUID(),
+      title: data.title.trim(),
+      imageUrl: image,
+      description: data.description.trim(),
+      category: data.category,
+      stats: {
+        power: data.power,
+        defense: data.defense,
+        speed: data.speed,
+        rarity: data.rarity,
+      },
+      isFavorite: false,
+    };
+
+    onAddCard(newCard);
+    reset();
+  };
+
   return (
     <form
       id="add-card-form"
-      onSubmit={handleSubmit}
+      onSubmit={handleSubmit(onSubmit)}
       className="p-4 space-y-4 border border-(--border) rounded-2xl bg-(--code-bg) text-(--text-h) shadow-(--shadow)"
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -58,10 +91,8 @@ export function AddCardForm({ onAddCard }: AddCardFormProps) {
           <input
             className="bg-(--bg) text-(--text-h) rounded-xl py-1 px-2 border border-(--border) focus:border-blue-500 outline-none"
             id="title"
+            {...register("title", { required: "Title is required" })}
             placeholder="Enter name"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            required
           />
         </div>
 
@@ -70,8 +101,7 @@ export function AddCardForm({ onAddCard }: AddCardFormProps) {
           <input
             className="bg-(--bg) text-(--text-h) rounded-xl py-1 px-2 border border-(--border) focus:border-blue-500 outline-none"
             id="imageUrl"
-            value={imageUrl}
-            onChange={(e) => setImageUrl(e.target.value)}
+            {...register("imageUrl")}
             placeholder="https://example.com/image.jpg"
           />
         </div>
@@ -82,8 +112,7 @@ export function AddCardForm({ onAddCard }: AddCardFormProps) {
         <textarea
           id="description"
           placeholder="Describe your creature..."
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
+          {...register("description")}
           className="w-full px-3 py-2 text-sm bg-(--bg) text-(--text-h) border border-(--border) focus:border-blue-500 rounded-lg resize-none h-20 outline-none"
         />
       </div>
@@ -97,7 +126,7 @@ export function AddCardForm({ onAddCard }: AddCardFormProps) {
               <button
                 key={cat.value}
                 type="button"
-                onClick={() => setCategory(cat.value as CardCategory)}
+                onClick={() => setValue("category", cat.value as CardCategory)}
                 data-selected={category === cat.value}
                 className={classNames(
                   "flex flex-col items-center gap-1 p-2 rounded-lg border border-(--border) hover:border-blue-500 cursor-pointer",
@@ -121,8 +150,7 @@ export function AddCardForm({ onAddCard }: AddCardFormProps) {
             type="range"
             min="1"
             max="100"
-            value={power}
-            onChange={(e) => setPower(Number(e.target.value))}
+            {...register("power")}
             className="w-full accent-primary"
           />
         </div>
@@ -133,8 +161,7 @@ export function AddCardForm({ onAddCard }: AddCardFormProps) {
             type="range"
             min="1"
             max="100"
-            value={defense}
-            onChange={(e) => setDefense(Number(e.target.value))}
+            {...register("defense")}
             className="w-full accent-primary"
           />
         </div>
@@ -145,8 +172,7 @@ export function AddCardForm({ onAddCard }: AddCardFormProps) {
             type="range"
             min="1"
             max="100"
-            value={speed}
-            onChange={(e) => setSpeed(Number(e.target.value))}
+            {...register("speed")}
             className="w-full accent-primary"
           />
         </div>
@@ -154,8 +180,7 @@ export function AddCardForm({ onAddCard }: AddCardFormProps) {
           <p>Rarity: {rarity}</p>
           <select
             id="rarity"
-            value={rarity}
-            onChange={(e) => setRarity(e.target.value as CardRarity)}
+            {...register("rarity")}
             className="w-full bg-(--bg) text-(--text-h) rounded-xl py-1 px-2 border border-(--border) focus:border-blue-500 outline-none"
           >
             <option value="common">Common</option>
@@ -169,7 +194,7 @@ export function AddCardForm({ onAddCard }: AddCardFormProps) {
       <div className="flex gap-2">
         <button
           type="submit"
-          disabled={isSubmitDisabled}
+          disabled={isSubmitting || !watch("title").trim()}
           className="bg-(--accent) text-white py-2 px-4 rounded-lg hover:opacity-90 cursor-pointer flex items-center disabled:opacity-50 disabled:cursor-default"
         >
           <Plus size={24} className="inline-block mr-2" />
@@ -177,7 +202,7 @@ export function AddCardForm({ onAddCard }: AddCardFormProps) {
         </button>
         <button
           type="button"
-          onClick={resetForm}
+          onClick={() => reset()}
           className="bg-(--bg) text-(--text-h) py-2 px-4 rounded-lg border border-(--border) hover:bg-(--accent-bg) cursor-pointer"
         >
           Reset
