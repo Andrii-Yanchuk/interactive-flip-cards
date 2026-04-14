@@ -1,4 +1,8 @@
-import { Star, Volume2, VolumeX } from "lucide-react";
+import {
+  Star,
+  Volume2 as VolumeIconOn,
+  VolumeX as VolumeIconOff,
+} from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 
 interface HeaderProps {
@@ -36,7 +40,7 @@ export function Header({
             onClick={toggleSound}
             className="border border-(--border) bg-(--code-bg) text-(--text-h) p-4 rounded-full hover:bg-(--accent-bg) cursor-pointer"
           >
-            {isSoundOn ? <Volume2 /> : <VolumeX />}
+            {isSoundOn ? <VolumeIconOn /> : <VolumeIconOff />}
           </button>
           <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
         </div>
