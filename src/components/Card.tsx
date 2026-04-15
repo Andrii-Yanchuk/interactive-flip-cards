@@ -1,0 +1,109 @@
+import { Card } from "@/types/CardType";
+import classNames from "classnames";
+import cardSfx from "../assets/sound/card.wav";
+import wehSfx from "../assets/sound/weh.wav";
+import { useEffect } from "react";
+import { useCardMeta } from "../hooks/useCardMeta";
+import { useCardSound } from "../hooks/useCardSound";
+import { useCardFlip } from "../hooks/useCardFlip";
+import { CardBack } from "./CardBack";
+import { CardFront } from "./CardFront";
+
+interface CardItemProps {
+  card: Card;
+  index: number;
+  onDelete: (id: string) => void;
+  onToggleFavorite: (id: string) => void;
+  isDragging: boolean;
+  handleDragStart: (e: React.DragEvent, index: number) => void;
+  handleDragOver: (e: React.DragEvent, index: number) => void;
+  handleDragEnd: () => void;
+  isSoundOn: boolean;
+}
+
+export function CardItem({
+  card,
+  index,
+  onDelete,
+  onToggleFavorite,
+  isDragging,
+  handleDragStart,
+  handleDragOver,
+  handleDragEnd,
+  isSoundOn,
+}: CardItemProps) {
+  const { categoryLabel, CategoryIcon, categoryClassName, rarityClassName } =
+    useCardMeta(card);
+
+  const { onMouseEnter: onSoundMouseEnter, onMouseLeave: onSoundMouseLeave } =
+    useCardSound({
+      isSoundOn,
+      hoverSoundUrl: cardSfx,
+      leaveSoundUrl: wehSfx,
+    });
+
+  const { isFlipped, flip, unflip } = useCardFlip();
+
+  const handleMouseEnter = () => {
+    onSoundMouseEnter();
+    if (!isDragging) {
+      flip();
+    }
+  };
+
+  const handleMouseLeave = () => {
+    onSoundMouseLeave();
+    unflip();
+  };
+
+  const rarityLabel = (card.stats.rarity[0].toUpperCase() +
+    card.stats.rarity.slice(1)) as "Common" | "Rare" | "Epic" | "Legendary";
+
+  useEffect(() => {
+    if (isDragging) {
+      unflip();
+    }
+  }, [isDragging, unflip]);
+
+  return (
+    <div
+      className="group w-54 h-80 lg:w-110 lg:h-80 xl:w-80 perspective"
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      draggable
+      onDragStart={(e) => handleDragStart(e, index)}
+      onDragOver={(e) => handleDragOver(e, index)}
+      onDragEnd={handleDragEnd}
+    >
+      <div
+        className={classNames(
+          "relative w-full h-full transition-transform duration-500 transform-style preserve-3d cursor-grab",
+          isFlipped && "rotate-y-180",
+        )}
+      >
+        <CardFront
+          title={card.title}
+          imageUrl={card.imageUrl}
+          categoryLabel={categoryLabel}
+          CategoryIcon={CategoryIcon}
+          categoryClassName={categoryClassName}
+          isFavorite={card.isFavorite}
+          onToggleFavorite={() => onToggleFavorite(card.id)}
+        />
+
+        <CardBack
+          title={card.title}
+          description={card.description}
+          rarity={rarityLabel}
+          rarityClassName={rarityClassName}
+          isFavorite={card.isFavorite}
+          onToggleFavorite={() => onToggleFavorite(card.id)}
+          onDelete={() => onDelete(card.id)}
+          power={card.stats.power}
+          defense={card.stats.defense}
+          speed={card.stats.speed}
+        />
+      </div>
+    </div>
+  );
+}

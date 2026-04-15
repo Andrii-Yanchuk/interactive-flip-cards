@@ -1,121 +1,77 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import "./App.css";
+import { Plus, X } from "lucide-react";
+import { useState } from "react";
+import { cards as cardsData } from "./data/cards";
+import { AddCardForm } from "./components/AddCardForm";
+import { Header } from "./components/Header";
+import { CardGrid } from "./components/CardGrid";
+import { useDragAndDrop } from "./hooks/useDragAndDrop";
+import { useCardCollection } from "./hooks/useCardCollection";
+import { useSoundToggle } from "./hooks/useSoundToggle";
+import { useTheme } from "./hooks/useTheme";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const { isDark, toggleTheme } = useTheme();
+
+  const {
+    cards,
+    totalCards,
+    favoriteCards,
+    addCard,
+    deleteCard,
+    toggleFavorite,
+    reorderCards,
+  } = useCardCollection({ initialCards: cardsData });
+
+  const { isSoundOn, toggleSound } = useSoundToggle();
+
+  const [showAddForm, setShowAddForm] = useState(false);
+  const toggleAddForm = () => setShowAddForm((prev) => !prev);
+
+  const { isDragging, handleDragStart, handleDragOver, handleDragEnd } =
+    useDragAndDrop(reorderCards);
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
+    <div className="app flex flex-col items-center gap-4">
+      <Header
+        totalCards={totalCards}
+        favoriteCards={favoriteCards}
+        isSoundOn={isSoundOn}
+        toggleSound={toggleSound}
+        isDark={isDark}
+        toggleTheme={toggleTheme}
+      />
+      <main className="container flex flex-col items-center gap-4">
         <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+          onClick={toggleAddForm}
+          className="bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 cursor-pointer flex items-center"
         >
-          Count is {count}
+          {showAddForm ? (
+            <>
+              <X size={24} className="inline-block mr-2" />
+              Close Form
+            </>
+          ) : (
+            <>
+              <Plus size={24} className="inline-block mr-2" />
+              Add Card
+            </>
+          )}
         </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        {showAddForm && <AddCardForm onAddCard={addCard} />}
+        <CardGrid
+          cards={cards}
+          onDelete={deleteCard}
+          onToggleFavorite={toggleFavorite}
+          isDragging={isDragging}
+          handleDragStart={handleDragStart}
+          handleDragOver={handleDragOver}
+          handleDragEnd={handleDragEnd}
+          isSoundOn={isSoundOn}
+        />
+      </main>
+    </div>
+  );
 }
 
-export default App
+export default App;
